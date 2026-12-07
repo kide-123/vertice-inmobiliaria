@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VÉRTICE | Arquitectura, Ingeniería y Derecho Inmobiliario</title>
+<meta name="description" content="Agencia inmobiliaria con servicios profesionales de arquitectura, ingeniería y derecho inmobiliario. Saneamiento físico-legal, licencias, expedientes técnicos y gestión de propiedades.">
+<meta name="theme-color" content="#14202b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VÉRTICE | Arquitectura, Ingeniería y Derecho Inmobiliario">
+<meta property="og:description" content="Compra, vende, construye o regulariza tu inmueble con un solo equipo de ingenieros, arquitectos y abogados.">
+<meta property="og:locale" content="es_PE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2314202b'/%3E%3Cpath d='M8 30 L20 9 L32 30' stroke='%23b5854b' stroke-width='3' fill='none'/%3E%3Cline x1='6' y1='30' x2='34' y2='30' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14202b;
+    --ink-2:#1d2d3b;
+    --ink-3:#2a3f52;
+    --paper:#f6f3ee;
+    --paper-2:#ece6dc;
+    --line:#d9d1c4;
+    --muted:#6b7480;
+    --brass:#b5854b;
+    --brass-dark:#8f6533;
+    --white:#ffffff;
+    --ok:#2f7d5b;
+    --radius:4px;
+    --max:1200px;
+    --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans:'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--brass)}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em}
+  h2{font-size:clamp(30px,4vw,46px)}
+  h3{font-size:22px}
+  .lead{font-size:18px;color:var(--muted);max-width:640px}
+  section{padding:104px 0}
+  .section-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+  .section-head h2{margin-top:12px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:var(--radius);font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:all .2s ease}
+  .btn-primary{background:var(--brass);color:var(--white)}
+  .btn-primary:hover{background:var(--brass-dark)}
+  .btn-ghost{border-color:rgba(255,255,255,.35);color:var(--white)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:var(--white)}
+  .btn-dark{background:var(--ink);color:var(--white)}
+  .btn-dark:hover{background:var(--ink-3)}
+  .arrow{transition:transform .2s}
+  .btn:hover .arrow{transform:translateX(4px)}
+
+  /* ---------- Top bar & nav ---------- */
+  .topbar{background:var(--ink);color:#b9c3cc;font-size:13px}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:16px}
+  .topbar span{display:inline-flex;gap:8px;align-items:center}
+  .topbar .sep{opacity:.35;margin:0 12px}
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(246,243,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-mark{width:38px;height:38px}
+  .logo-text{font-family:var(--serif);font-size:22px;letter-spacing:.08em;font-weight:600}
+  .logo-sub{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:600;margin-top:-2px}
+  nav ul{display:flex;list-style:none;gap:34px}
+  nav a{font-size:14px;font-weight:600;color:var(--ink-2);position:relative;padding:6px 0}
+  nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--brass);transition:width .25s}
+  nav a:hover::after{width:100%}
+  .nav-cta{padding:11px 20px;font-size:14px}
+  .burger{display:none;background:none;border:0;cursor:pointer;width:40px;height:40px}
+  .burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;transition:.25s}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;background:var(--ink);color:var(--white);overflow:hidden;padding:0}
+  .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;min-height:640px;padding-top:80px;padding-bottom:80px}
+  .hero h1{font-size:clamp(40px,5.4vw,68px);margin:20px 0 24px}
+  .hero h1 em{font-style:italic;color:#d9b37f}
+  .hero p.lead{color:#aeb9c4}
+  .hero-actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .pillars{display:flex;gap:28px;margin-top:52px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+  .pillar{display:flex;align-items:center;gap:10px;font-size:14px;color:#cfd7de;font-weight:500}
+  .pillar i{width:8px;height:8px;background:var(--brass);transform:rotate(45deg);display:inline-block}
+  .hero-visual{position:relative}
+  .blueprint{background:var(--ink-2);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:22px;position:relative}
+  .blueprint-label{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.15em;color:#7f909f;text-transform:uppercase;margin-bottom:14px}
+  .float-card{position:absolute;background:var(--white);color:var(--ink);border-radius:6px;padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35);font-size:13px;min-width:210px}
+  .float-card strong{display:block;font-size:15px;margin-top:2px}
+  .float-card .tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:700}
+  .fc-1{left:-36px;bottom:42px}
+  .fc-2{right:-20px;top:-22px}
+  .status{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:600;margin-top:6px}
+  .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+
+  /* ---------- Search bar ---------- */
+  .search-strip{background:var(--white);border-bottom:1px solid var(--line);padding:0}
+  .search{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:0;transform:translateY(-50%);background:var(--white);box-shadow:0 24px 60px rgba(20,32,43,.14);border-radius:6px;overflow:hidden}
+  .search label{display:block;padding:18px 22px;border-right:1px solid var(--line)}
+  .search label span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px}
+  .search select{border:0;background:transparent;width:100%;font-weight:600;font-size:15px;outline:none;cursor:pointer}
+  .search .btn{border-radius:0;padding:0 34px}
+
+  /* ---------- Stats ---------- */
+  .stats{padding:24px 0 88px;background:var(--white)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .stat{padding:32px 24px 0;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{font-family:var(--serif);font-size:48px;font-weight:500;display:block;line-height:1}
+  .stat b sup{font-size:22px;color:var(--brass)}
+  .stat span{color:var(--muted);font-size:14px;display:block;margin-top:10px}
+
+  /* ---------- Services ---------- */
+  .tabs{display:flex;gap:8px;margin-bottom:40px;flex-wrap:wrap}
+  .tab{padding:12px 22px;border:1px solid var(--line);background:transparent;border-radius:40px;font-weight:600;font-size:14px;cursor:pointer;transition:.2s}
+  .tab.active,.tab:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+  .service-panel{display:none;grid-template-columns:.9fr 1.1fr;gap:56px;animation:fade .4s ease}
+  .service-panel.active{display:grid}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .panel-intro{background:var(--ink);color:var(--white);padding:44px;border-radius:6px;position:relative;overflow:hidden}
+  .panel-intro .num{font-family:var(--serif);font-size:120px;line-height:1;color:rgba(255,255,255,.06);position:absolute;right:20px;bottom:-10px}
+  .panel-intro h3{font-size:32px;margin:14px 0 18px}
+  .panel-intro p{color:#aeb9c4;margin-bottom:24px}
+  .panel-intro ul{list-style:none;display:grid;gap:10px;margin-bottom:32px}
+  .panel-intro li{display:flex;gap:10px;font-size:14px;color:#dfe5ea}
+  .panel-intro li::before{content:"—";color:var(--brass)}
+  .service-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .svc{background:var(--paper);padding:28px;transition:background .2s}
+  .svc:hover{background:var(--white)}
+  .svc-icon{width:40px;height:40px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;margin-bottom:18px;color:var(--brass)}
+  .svc h4{font-family:var(--serif);font-weight:500;font-size:19px;margin-bottom:8px}
+  .svc p{font-size:14px;color:var(--muted)}
+  .svc .meta{display:flex;justify-content:space-between;margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-3)}
+
+  /* ---------- Integrated approach ---------- */
+  .integrated{background:var(--paper-2)}
+  .venn{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .vcard{background:var(--white);padding:36px;border-radius:6px;border-top:3px solid var(--brass)}
+  .vcard .eyebrow{color:var(--muted)}
+  .vcard h3{margin:12px 0 14px}
+  .vcard p{font-size:15px;color:var(--muted)}
+  .vcard .who{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+  .integrated-note{margin-top:28px;background:var(--ink);color:var(--white);padding:28px 36px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .integrated-note p{font-family:var(--serif);font-size:22px;max-width:760px}
+
+  /* ---------- Properties ---------- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .props{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .prop{background:var(--white);border-radius:6px;overflow:hidden;border:1px solid var(--line);transition:transform .25s, box-shadow .25s}
+  .prop:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(20,32,43,.12)}
+  .prop-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+  .prop-img svg{width:100%;height:100%}
+  .badge{position:absolute;top:14px;left:14px;background:var(--white);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:3px}
+  .badge.legal{left:auto;right:14px;background:var(--ok);color:var(--white)}
+  .prop-body{padding:22px}
+  .prop-loc{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+  .prop-body h3{font-size:21px;margin:6px 0 14px}
+  .prop-feats{display:flex;gap:18px;font-size:13px;color:var(--ink-3);padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:600}
+  .prop-foot{display:flex;justify-content:space-between;align-items:center;padding-top:16px}
+  .price{font-family:var(--serif);font-size:24px}
+  .price small{display:block;font-family:var(--sans);font-size:12px;color:var(--muted)}
+  .link{font-size:14px;font-weight:700;color:var(--brass-dark);display:inline-flex;gap:6px}
+  .empty{grid-column:1/-1;text-align:center;padding:48px;color:var(--muted)}
+
+  /* ---------- Process ---------- */
+  .process{background:var(--ink);color:var(--white)}
+  .process .lead{color:#aeb9c4}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+  .steps::before{content:"";position:absolute;top:22px;left:0;right:0;height:1px;background:rgba(255,255,255,.15)}
+  .step{padding-right:24px;position:relative}
+  .step-dot{width:44px;height:44px;border-radius:50%;background:var(--ink);border:1px solid var(--brass);display:grid;place-items:center;font-family:var(--serif);color:var(--brass);font-size:18px;margin-bottom:24px;position:relative}
+  .step h4{font-family:var(--serif);font-weight:500;font-size:20px;margin-bottom:10px}
+  .step p{font-size:14px;color:#aeb9c4}
+  .step .dur{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;color:#d9b37f;letter-spacing:.06em}
+
+  /* ---------- Legal checker + calculator ---------- */
+  .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .tool{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:40px}
+  .tool h3{font-size:26px;margin:10px 0 8px}
+  .tool > p{color:var(--muted);font-size:15px;margin-bottom:26px}
+  .check{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .check input{appearance:none;width:20px;height:20px;border:1.5px solid var(--ink-3);border-radius:3px;flex-shrink:0;margin-top:2px;cursor:pointer;display:grid;place-items:center}
+  .check input:checked{background:var(--ink);border-color:var(--ink)}
+  .check input:checked::after{content:"";width:5px;height:10px;border:solid var(--white);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .check b{display:block;font-size:15px}
+  .check small{color:var(--muted);font-size:13px}
+  .meter{margin-top:24px;background:var(--paper-2);height:8px;border-radius:8px;overflow:hidden}
+  .meter i{display:block;height:100%;width:0;background:var(--brass);transition:width .4s ease}
+  .meter-result{margin-top:14px;font-size:14px;font-weight:600;min-height:44px}
+  .field{margin-bottom:20px}
+  .field label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:10px}
+  .field label output{color:var(--brass-dark)}
+  input[type=range]{width:100%;accent-color:var(--brass)}
+  .calc-out{background:var(--ink);color:var(--white);border-radius:6px;padding:26px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .calc-out div span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ae;font-weight:700}
+  .calc-out div b{font-family:var(--serif);font-size:30px;font-weight:500}
+  .calc-out .small b{font-size:20px}
+  .disclaimer{font-size:12px;color:var(--muted);margin-top:14px}
+
+  /* ---------- Team ---------- */
+  .team{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .member{background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .avatar{aspect-ratio:1/1;background:linear-gradient(160deg,var(--ink-3),var(--ink));display:grid;place-items:center;font-family:var(--serif);font-size:64px;color:rgba(255,255,255,.85);position:relative}
+  .avatar::after{content:"Foto";position:absolute;bottom:10px;right:12px;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+  .member-body{padding:20px}
+  .member-body h4{font-family:var(--serif);font-weight:500;font-size:19px}
+  .member-body .role{font-size:13px;color:var(--brass-dark);font-weight:700;margin:4px 0 10px}
+  .member-body p{font-size:13px;color:var(--muted)}
+  .reg{display:inline-block;margin-top:12px;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 8px;background:var(--paper-2);border-radius:3px}
+
+  /* ---------- Cases ---------- */
+  .cases{background:var(--paper-2)}
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .case{background:var(--white);border-radius:6px;padding:32px;display:flex;flex-direction:column}
+  .case .eyebrow{color:var(--muted)}
+  .case h3{font-size:20px;margin:12px 0 16px}
+  .case dl{display:grid;gap:12px;font-size:14px;flex:1}
+  .case dt{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-dark)}
+  .case dd{color:var(--muted)}
+  .case .result{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--serif);font-size:18px}
+  .sample-note{font-size:12px;color:var(--muted);margin-top:20px;text-align:center}
+
+  /* ---------- FAQ ---------- */
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-q{width:100%;background:none;border:0;text-align:left;padding:24px 0;display:flex;justify-content:space-between;gap:20px;cursor:pointer;font-family:var(--serif);font-size:20px}
+  .faq-q .plus{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;flex-shrink:0;position:relative;transition:.25s}
+  .faq-q .plus::before,.faq-q .plus::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+  .faq-q .plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:.25s}
+  .faq-item.open .plus{background:var(--ink);border-color:var(--ink)}
+  .faq-item.open .plus::before,.faq-item.open .plus::after{background:var(--white)}
+  .faq-item.open .plus::after{transform:translate(-50%,-50%) rotate(0)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .faq-a p{padding:0 0 24px;color:var(--muted);font-size:15px;max-width:640px}
+
+  /* ---------- Contact ---------- */
+  .contact{background:var(--ink);color:var(--white)}
+  .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px}
+  .contact .lead{color:#aeb9c4}
+  .info-list{margin-top:40px;display:grid;gap:22px}
+  .info-list div{display:flex;gap:16px}
+  .info-list .ic{width:42px;height:42px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:#d9b37f}
+  .info-list small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ae;font-weight:700}
+  form.card{background:var(--white);color:var(--ink);border-radius:6px;padding:40px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .fld{margin-bottom:18px}
+  .fld label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:8px}
+  .fld input,.fld select,.fld textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);outline:none;transition:border .2s}
+  .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--brass);background:var(--white)}
+  .fld textarea{min-height:110px;resize:vertical}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{margin:0}
+  .chips input{display:none}
+  .chips span{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:30px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+  .chips input:checked + span{background:var(--ink);color:var(--white);border-color:var(--ink)}
+  .consent{display:flex;gap:10px;font-size:13px;color:var(--muted);margin:6px 0 22px;align-items:flex-start}
+  .consent input{margin-top:4px;accent-color:var(--brass)}
+  .form-ok{display:none;padding:16px;background:#e8f3ed;color:var(--ok);border-radius:var(--radius);font-weight:600;font-size:14px;margin-top:16px}
+  .error{border-color:#b54848 !important}
+
+  /* ---------- Footer ---------- */
+  footer{background:#0e171f;color:#9aa7b2;padding:72px 0 28px;font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08)}
+  footer h5{color:var(--white);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+  footer ul{list-style:none;display:grid;gap:10px}
+  footer a:hover{color:var(--white)}
+  footer .logo-text{color:var(--white)}
+  .foot-bottom{display:flex;justify-content:space-between;padding-top:24px;font-size:13px;flex-wrap:wrap;gap:12px}
+  .book{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.15);padding:8px 12px;border-radius:4px;margin-top:20px}
+
+  .wa{position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#25a35a;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:60;color:#fff}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  .wa-note{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1024px){
+    .hero .wrap{grid-template-columns:1fr;min-height:auto}
+    .hero-visual{max-width:560px}
+    .fc-1{left:10px}.fc-2{right:10px}
+    .service-panel.active,.faq-grid,.contact-grid,.section-head{grid-template-columns:1fr}
+    .section-head{gap:16px}
+    .props,.case-grid,.venn{grid-template-columns:1fr 1fr}
+    .team{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr;gap:36px}
+    .steps::before{display:none}
+    .tools-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .search{grid-template-columns:1fr 1fr}
+    .search label:nth-child(2){border-right:0}
+    .search label{border-bottom:1px solid var(--line)}
+    .search .btn{grid-column:1/-1;padding:18px}
+  }
+  @media (max-width:820px){
+    nav, .nav-cta{display:none}
+    .burger{display:block}
+    nav.open{display:block;position:absolute;top:76px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:20px 24px}
+    nav.open ul{flex-direction:column;gap:16px}
+    .topbar .hide-sm{display:none}
+  }
+  @media (max-width:640px){
+    section{padding:72px 0}
+    .props,.case-grid,.venn,.team,.service-list,.row,.stats-grid,.foot-grid{grid-template-columns:1fr}
+    .stat{border-right:0;border-bottom:1px solid var(--line);padding-bottom:24px}
+    .steps{grid-template-columns:1fr}
+    .search{grid-template-columns:1fr;transform:translateY(-30px)}
+    .search label{border-right:0}
+    .float-card{display:none}
+    .tool,form.card,.panel-intro{padding:28px}
+    .calc-out{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <div>
+      <span>Lun – Vie 9:00 – 18:30 · Sáb 9:00 – 13:00</span>
+      <span class="hide-sm"><span class="sep">|</span>Atención en Lima, Arequipa y Tacna</span>
+    </div>
+    <div>
+      <span>(01) 000 0000</span><span class="sep hide-sm">|</span><span class="hide-sm">contacto@vertice-ejemplo.pe</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#inicio" class="logo" aria-label="VÉRTICE inicio">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+        <rect x="1" y="1" width="38" height="38" stroke="#14202b" stroke-width="1.5"/>
+        <path d="M8 30 L20 9 L32 30" stroke="#b5854b" stroke-width="2"/>
+        <path d="M14 30 L20 19 L26 30" stroke="#14202b" stroke-width="1.5"/>
+        <line x1="6" y1="30" x2="34" y2="30" stroke="#14202b" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <span class="logo-text">VÉRTICE</span>
+        <span class="logo-sub">INMOBILIARIA · ING · ARQ · LEGAL</span>
+      </div>
+    </a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#propiedades">Propiedades</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#herramientas">Herramientas</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#faq">Preguntas</a></li>
+      </ul>
+    </nav>
+    <a href="#contacto" class="btn btn-dark nav-cta">Agendar consulta</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="hero-grid-bg"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Inmobiliaria con respaldo técnico y legal</span>
+      <h1>Cada propiedad, <em>diseñada, construida y saneada</em> por un mismo equipo.</h1>
+      <p class="lead">Unimos ingenieros civiles, arquitectos y abogados especialistas en derecho inmobiliario para que compres, vendas, construyas o regularices tu inmueble sin sorpresas técnicas ni registrales.</p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn btn-primary">Solicitar diagnóstico gratuito <span class="arrow">→</span></a>
+        <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+      </div>
+      <div class="pillars">
+        <span class="pillar"><i></i>Ingeniería</span>
+        <span class="pillar"><i></i>Arquitectura</span>
+        <span class="pillar"><i></i>Derecho inmobiliario</span>
+        <span class="pillar"><i></i>Corretaje</span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="blueprint">
+        <div class="blueprint-label"><span>Lámina A-101 · Planta típica</span><span>Esc. 1:100</span></div>
+        <svg viewBox="0 0 420 300" fill="none" stroke="#6f8aa0" stroke-width="1.2">
+          <rect x="20" y="20" width="380" height="260" stroke="#c9d6e0" stroke-width="2.5"/>
+          <line x1="180" y1="20" x2="180" y2="160"/>
+          <line x1="20" y1="160" x2="260" y2="160"/>
+          <line x1="260" y1="100" x2="260" y2="280"/>
+          <line x1="260" y1="100" x2="400" y2="100"/>
+          <line x1="330" y1="100" x2="330" y2="180"/>
+          <line x1="260" y1="180" x2="400" y2="180"/>
+          <path d="M180 120 A28 28 0 0 1 152 148" stroke-dasharray="3 3"/>
+          <path d="M260 210 A26 26 0 0 0 286 236" stroke-dasharray="3 3"/>
+          <rect x="40" y="40" width="70" height="40" stroke="#4d6578"/>
+          <rect x="300" y="200" width="80" height="60" stroke="#4d6578"/>
+          <circle cx="345" cy="140" r="12" stroke="#4d6578"/>
+          <g fill="#c9d6e0" stroke="none" font-family="Manrope, sans-serif" font-size="10" letter-spacing="1">
+            <text x="60" y="110">SALA – COMEDOR</text>
+            <text x="196" y="80">COCINA</text>
+            <text x="90" y="225">DORMITORIO 1</text>
+            <text x="300" y="60">DORM. 2</text>
+            <text x="270" y="145">BAÑO</text>
+            <text x="338" y="145">LAV</text>
+          </g>
+          <g stroke="#b5854b" stroke-width="1">
+            <line x1="20" y1="10" x2="400" y2="10"/>
+            <line x1="20" y1="6" x2="20" y2="14"/><line x1="400" y1="6" x2="400" y2="14"/>
+            <line x1="410" y1="20" x2="410" y2="280"/>
+            <line x1="406" y1="20" x2="414" y2="20"/><line x1="406" y1="280" x2="414" y2="280"/>
+          </g>
+          <g fill="#b5854b" stroke="none" font-family="Manrope, sans-serif" font-size="9"><text x="196" y="8">12.60 m</text></g>
+          <g fill="#c9d6e0" stroke="none">
+            <rect x="176" y="156" width="8" height="8"/><rect x="256" y="96" width="8" height="8"/>
+            <rect x="256" y="156" width="8" height="8"/><rect x="16" y="156" width="8" height="8"/>
+            <rect x="16" y="16" width="8" height="8"/><rect x="396" y="16" width="8" height="8"/>
+            <rect x="16" y="276" width="8" height="8"/><rect x="396" y="276" width="8" height="8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="float-card fc-1">
+        <span class="tag">Partida registral</span>
+        <strong>Saneamiento físico-legal</strong>
+        <span class="status">Inscrito en SUNARP</span>
+      </div>
+      <div class="float-card fc-2">
+        <span class="tag">Expediente técnico</span>
+        <strong>Licencia de edificación</strong>
+        <span class="status">Modalidad B · Aprobada</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEARCH ============ -->
+<div class="search-strip">
+  <div class="wrap">
+    <form class="search" id="searchForm">
+      <label><span>Operación</span>
+        <select id="sOp"><option value="">Todas</option><option>Venta</option><option>Alquiler</option></select>
+      </label>
+      <label><span>Tipo de inmueble</span>
+        <select id="sType"><option value="">Todos</option><option value="depa">Departamento</option><option value="casa">Casa</option><option value="terreno">Terreno</option><option value="local">Local comercial</option></select>
+      </label>
+      <label><span>Ciudad</span>
+        <select id="sCity"><option value="">Todas</option><option>Lima</option><option>Arequipa</option><option>Tacna</option></select>
+      </label>
+      <label><span>Estado legal</span>
+        <select id="sLegal"><option value="">Cualquiera</option><option value="1">Solo saneados</option></select>
+      </label>
+      <button class="btn btn-primary" type="submit">Buscar →</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ STATS ============ -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><b data-count="4">0<sup></sup></b><span>disciplinas en un solo equipo: ingeniería, arquitectura, derecho y corretaje</span></div>
+      <div class="stat reveal"><b data-count="3">0<sup></sup></b><span>ciudades con atención presencial: Lima, Arequipa y Tacna</span></div>
+      <div class="stat reveal"><b data-count="72">0<sup>h</sup></b><span>como máximo para entregarte un diagnóstico inicial</span></div>
+      <div class="stat reveal"><b data-count="1">0<sup></sup></b><span>coordinador y un solo cronograma para todo tu caso</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Servicios profesionales</span>
+        <h2>Tres disciplinas, un solo expediente.</h2>
+      </div>
+      <p class="lead">Cada encargo pasa por la mirada técnica y la legal. Así evitamos que un plano bien hecho choque con una partida mal inscrita, o que un contrato impecable se apoye en una obra sin licencia.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="ing">Ingeniería civil</button>
+      <button class="tab" data-tab="arq">Arquitectura</button>
+      <button class="tab" data-tab="der">Derecho inmobiliario</button>
+      <button class="tab" data-tab="inm">Corretaje y gestión</button>
+    </div>
+
+    <!-- Ingeniería -->
+    <div class="service-panel active" id="tab-ing">
+      <div class="panel-intro">
+        <span class="eyebrow">01 · Ingeniería</span>
+        <h3>Seguridad estructural y expedientes que se aprueban a la primera.</h3>
+        <p>Ingenieros colegiados que diseñan, verifican y supervisan conforme al Reglamento Nacional de Edificaciones (RNE).</p>
+        <ul>
+          <li>Normas E.020, E.030, E.050 y E.060</li>
+          <li>Modelamiento en ETABS, SAP2000 y SAFE</li>
+          <li>Firma y sello de ingeniero colegiado (CIP)</li>
+        </ul>
+        <a href="#contacto" class="btn btn-primary">Cotizar proyecto <span class="arrow">→</span></a>
+        <span class="num">01</span>
+      </div>
+      <div class="service-list">
+        <div class="svc"><div class="svc-icon">◫</div><h4>Diseño estructural</h4><p>Cálculo sismorresistente de viviendas, edificios multifamiliares y naves industriales.</p><div class="meta"><span>Desde S/ 8 / m²</span><span>2 – 4 sem.</span></div></div>
+        <div class="svc"><div class="svc-icon">⌖</div><h4>Estudio de mecánica de suelos</h4><p>Ensayos de laboratorio, capacidad portante y recomendaciones de cimentación.</p><div class="meta"><span>Desde S/ 2 500</span><span>10 – 15 días</span></div></div>
+        <div class="svc"><div class="svc-icon">▤</div><h4>Expediente técnico</h4><p>Memorias, planos, metrados, presupuesto y cronograma valorizado de obra.</p><div class="meta"><span>A medida</span><span>3 – 6 sem.</span></div></div>
+        <div class="svc"><div class="svc-icon">⚒</div><h4>Supervisión de obra</h4><p>Control de calidad, avance y costos. Cuaderno de obra y valorizaciones mensuales.</p><div class="meta"><span>Tarifa mensual</span><span>Según obra</span></div></div>
+        <div class="svc"><div class="svc-icon">⚖</div><h4>Tasación comercial</h4><p>Valuación por perito colegiado para compraventa, crédito hipotecario o herencias.</p><div class="meta"><span>Desde S/ 650</span><span>3 – 5 días</span></div></div>
+        <div class="svc"><div class="svc-icon">⚠</div><h4>Peritaje e inspección</h4><p>Evaluación de fisuras, humedad, vicios ocultos y evaluación post-sismo.</p><div class="meta"><span>Desde S/ 450</span><span>48 horas</span></div></div>
+      </div>
+    </div>
+
+    <!-- Arquitectura -->
+    <div class="service-panel" id="tab-arq">
+      <div class="panel-intro">
+        <span class="eyebrow">02 · Arquitectura</span>
+        <h3>Espacios que funcionan, cumplen la norma y suben el valor del inmueble.</h3>
+        <p>Del primer boceto a la conformidad de obra, con parámetros urbanísticos verificados desde el día uno.</p>
+        <ul>
+          <li>Metodología BIM (Revit) y renders fotorrealistas</li>
+          <li>Verificación de parámetros y zonificación</li>
+          <li>Firma de arquitecto colegiado (CAP)</li>
+        </ul>
+        <a href="#contacto" class="btn btn-primary">Cotizar proyecto <span class="arrow">→</span></a>
+        <span class="num">02</span>
+      </div>
+      <div class="service-list">
+        <div class="svc"><div class="svc-icon">✎</div><h4>Anteproyecto arquitectónico</h4><p>Zonificación, distribución, volumetría y evaluación de cabida del terreno.</p><div class="meta"><span>Desde S/ 12 / m²</span><span>2 – 3 sem.</span></div></div>
+        <div class="svc"><div class="svc-icon">▦</div><h4>Proyecto de arquitectura</h4><p>Planos de distribución, cortes, elevaciones, detalles y acabados para licencia.</p><div class="meta"><span>Desde S/ 20 / m²</span><span>4 – 6 sem.</span></div></div>
+        <div class="svc"><div class="svc-icon">◐</div><h4>Interiorismo</h4><p>Diseño interior residencial y comercial, mobiliario a medida y selección de materiales.</p><div class="meta"><span>A medida</span><span>3 – 5 sem.</span></div></div>
+        <div class="svc"><div class="svc-icon">⬚</div><h4>Remodelación y ampliación</h4><p>Proyectos de ampliación de pisos y cambios de uso con su respectiva licencia.</p><div class="meta"><span>A medida</span><span>Según alcance</span></div></div>
+        <div class="svc"><div class="svc-icon">◳</div><h4>Levantamiento arquitectónico</h4><p>Medición in situ y planos de lo existente para regularización y declaratoria.</p><div class="meta"><span>Desde S/ 900</span><span>5 – 7 días</span></div></div>
+        <div class="svc"><div class="svc-icon">◉</div><h4>Visualización 3D</h4><p>Renders y recorridos virtuales para preventa o aprobación de inversionistas.</p><div class="meta"><span>Desde S/ 350 / vista</span><span>1 sem.</span></div></div>
+      </div>
+    </div>
+
+    <!-- Derecho -->
+    <div class="service-panel" id="tab-der">
+      <div class="panel-intro">
+        <span class="eyebrow">03 · Derecho inmobiliario</span>
+        <h3>Tu propiedad, inscrita y protegida en registros públicos.</h3>
+        <p>Abogados especializados en derecho registral, municipal y contractual que resuelven el lado legal de cada inmueble.</p>
+        <ul>
+          <li>Trámites ante SUNARP, municipalidades y COFOPRI</li>
+          <li>Coordinación directa con notarías</li>
+          <li>Abogados colegiados (CAL)</li>
+        </ul>
+        <a href="#contacto" class="btn btn-primary">Consultar caso <span class="arrow">→</span></a>
+        <span class="num">03</span>
+      </div>
+      <div class="service-list">
+        <div class="svc"><div class="svc-icon">§</div><h4>Saneamiento físico-legal</h4><p>Regularizamos áreas, linderos, titularidad y fábrica hasta dejar la partida limpia.</p><div class="meta"><span>Previo diagnóstico</span><span>2 – 6 meses</span></div></div>
+        <div class="svc"><div class="svc-icon">⌂</div><h4>Declaratoria de fábrica</h4><p>Inscripción de lo construido, incluida la regularización de edificaciones sin licencia.</p><div class="meta"><span>Desde S/ 1 800</span><span>45 – 90 días</span></div></div>
+        <div class="svc"><div class="svc-icon">⊟</div><h4>Independización y subdivisión</h4><p>Partidas independientes por departamento o lote, con reglamento interno.</p><div class="meta"><span>Desde S/ 1 500</span><span>30 – 60 días</span></div></div>
+        <div class="svc"><div class="svc-icon">✓</div><h4>Due diligence inmobiliario</h4><p>Estudio de títulos, cargas, gravámenes, deudas municipales y riesgos antes de comprar.</p><div class="meta"><span>Desde S/ 800</span><span>5 – 10 días</span></div></div>
+        <div class="svc"><div class="svc-icon">✍</div><h4>Contratos inmobiliarios</h4><p>Compraventa, arras, alquiler con cláusula de allanamiento, usufructo y superficie.</p><div class="meta"><span>Desde S/ 450</span><span>3 – 5 días</span></div></div>
+        <div class="svc"><div class="svc-icon">⚐</div><h4>Sucesiones y prescripción</h4><p>Sucesión intestada, prescripción adquisitiva y procesos de mejor derecho de propiedad.</p><div class="meta"><span>Previo diagnóstico</span><span>Variable</span></div></div>
+      </div>
+    </div>
+
+    <!-- Inmobiliaria -->
+    <div class="service-panel" id="tab-inm">
+      <div class="panel-intro">
+        <span class="eyebrow">04 · Corretaje y gestión</span>
+        <h3>Compra, vende o alquila con un inmueble que ya pasó la revisión.</h3>
+        <p>Cada propiedad de nuestra cartera tiene informe técnico y legal antes de publicarse.</p>
+        <ul>
+          <li>Agentes inmobiliarios registrados</li>
+          <li>Fotografía profesional y tour virtual</li>
+          <li>Acompañamiento hasta la firma en notaría</li>
+        </ul>
+        <a href="#propiedades" class="btn btn-primary">Ver propiedades <span class="arrow">→</span></a>
+        <span class="num">04</span>
+      </div>
+      <div class="service-list">
+        <div class="svc"><div class="svc-icon">⇄</div><h4>Venta de inmuebles</h4><p>Valuación, estrategia de precio, difusión, filtrado de compradores y cierre.</p><div class="meta"><span>Comisión pactada</span><span>Exclusiva</span></div></div>
+        <div class="svc"><div class="svc-icon">⌕</div><h4>Búsqueda para compradores</h4><p>Encontramos y verificamos el inmueble que buscas antes de que pagues arras.</p><div class="meta"><span>Tarifa fija</span><span>Según búsqueda</span></div></div>
+        <div class="svc"><div class="svc-icon">⎔</div><h4>Administración de alquileres</h4><p>Selección de inquilinos, contratos, cobranza y mantenimiento del inmueble.</p><div class="meta"><span>% de renta</span><span>Mensual</span></div></div>
+        <div class="svc"><div class="svc-icon">▲</div><h4>Desarrollo de proyectos</h4><p>Análisis de cabida y viabilidad para propietarios de terrenos e inversionistas.</p><div class="meta"><span>A medida</span><span>Según proyecto</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTEGRATED APPROACH ============ -->
+<section class="integrated">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Por qué un equipo integrado</span>
+        <h2>Lo técnico y lo legal se revisan juntos, no en serie.</h2>
+      </div>
+      <p class="lead">La mayoría de problemas inmobiliarios nacen en la frontera entre disciplinas: un área que no coincide, una obra sin licencia, un contrato sin respaldo registral.</p>
+    </div>
+    <div class="venn">
+      <div class="vcard reveal">
+        <span class="eyebrow">Problema frecuente</span>
+        <h3>El área del título no coincide con la realidad</h3>
+        <p>El ingeniero hace el levantamiento topográfico y el abogado tramita la rectificación de área y linderos en la misma ruta.</p>
+        <div class="who">Ingeniería + Derecho</div>
+      </div>
+      <div class="vcard reveal">
+        <span class="eyebrow">Problema frecuente</span>
+        <h3>Construí más pisos sin licencia</h3>
+        <p>El arquitecto elabora los planos de regularización, el ingeniero valida la estructura y el abogado inscribe la fábrica.</p>
+        <div class="who">Arquitectura + Ingeniería + Derecho</div>
+      </div>
+      <div class="vcard reveal">
+        <span class="eyebrow">Problema frecuente</span>
+        <h3>Quiero vender, pero los herederos no están inscritos</h3>
+        <p>Tramitamos la sucesión, actualizamos la partida y acompañamos la venta hasta la escritura pública.</p>
+        <div class="who">Derecho + Corretaje</div>
+      </div>
+    </div>
+    <div class="integrated-note reveal">
+      <p>Un solo coordinador de caso, un solo cronograma y un solo informe con el estado técnico y legal de tu inmueble.</p>
+      <a href="#contacto" class="btn btn-primary">Hablar con un coordinador →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROPERTIES ============ -->
+<section id="propiedades">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Cartera verificada</span>
+        <h2>Propiedades con informe técnico-legal.</h2>
+      </div>
+      <div>
+        <p class="lead" style="margin-bottom:22px">Antes de publicarse, cada inmueble pasa por revisión de partida registral, cargas, licencias y estado estructural.</p>
+        <div class="filters" id="filters">
+          <button class="tab active" data-f="all">Todos</button>
+          <button class="tab" data-f="depa">Departamentos</button>
+          <button class="tab" data-f="casa">Casas</button>
+          <button class="tab" data-f="terreno">Terrenos</button>
+          <button class="tab" data-f="local">Locales</button>
+        </div>
+      </div>
+    </div>
+    <div class="props" id="props"></div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process" id="proceso">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2>Un proceso claro, con plazos desde el inicio.</h2>
+      </div>
+      <p class="lead">Sabrás en todo momento en qué etapa está tu caso, qué documentos faltan y qué entidad lo tiene en evaluación.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-dot">1</div><h4>Diagnóstico</h4><p>Revisamos tu partida registral, planos y documentos. Visita técnica al inmueble.</p><span class="dur">48 – 72 h</span></div>
+      <div class="step reveal"><div class="step-dot">2</div><h4>Propuesta</h4><p>Informe de hallazgos, ruta recomendada, presupuesto cerrado y cronograma.</p><span class="dur">3 – 5 días</span></div>
+      <div class="step reveal"><div class="step-dot">3</div><h4>Ejecución técnica</h4><p>Levantamientos, planos, memorias y expedientes firmados por colegiados.</p><span class="dur">Según servicio</span></div>
+      <div class="step reveal"><div class="step-dot">4</div><h4>Gestión legal</h4><p>Trámites municipales, notariales y registrales. Respuesta a observaciones.</p><span class="dur">Según entidad</span></div>
+      <div class="step reveal"><div class="step-dot">5</div><h4>Entrega</h4><p>Partida inscrita, licencia aprobada o escritura firmada, con archivo digital completo.</p><span class="dur">Cierre</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section id="herramientas">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Herramientas</span>
+        <h2>Evalúa tu inmueble en dos minutos.</h2>
+      </div>
+      <p class="lead">Dos herramientas orientativas para saber por dónde empezar. Para un resultado definitivo, agenda un diagnóstico con el equipo.</p>
+    </div>
+    <div class="tools-grid">
+      <div class="tool">
+        <span class="eyebrow">Autodiagnóstico legal</span>
+        <h3>¿Tu inmueble está listo para vender?</h3>
+        <p>Marca lo que ya tienes en regla.</p>
+        <div id="checks">
+          <label class="check"><input type="checkbox"><div><b>Partida registral a mi nombre</b><small>Titularidad inscrita en SUNARP</small></div></label>
+          <label class="check"><input type="checkbox"><div><b>Fábrica (construcción) inscrita</b><small>Lo construido figura en la partida</small></div></label>
+          <label class="check"><input type="checkbox"><div><b>Licencia de edificación o regularización</b><small>Todos los pisos cuentan con licencia</small></div></label>
+          <label class="check"><input type="checkbox"><div><b>Sin cargas ni gravámenes</b><small>Sin hipotecas, embargos ni medidas cautelares</small></div></label>
+          <label class="check"><input type="checkbox"><div><b>Áreas y linderos coinciden</b><small>El área real es igual a la registrada</small></div></label>
+          <label class="check"><input type="checkbox"><div><b>Tributos municipales al día</b><small>Predial y arbitrios pagados</small></div></label>
+        </div>
+        <div class="meter"><i id="meterBar"></i></div>
+        <div class="meter-result" id="meterText">Marca las casillas para ver tu resultado.</div>
+      </div>
+
+      <div class="tool">
+        <span class="eyebrow">Simulador hipotecario</span>
+        <h3>Calcula tu cuota mensual</h3>
+        <p>Estimación referencial con sistema de cuota fija (método francés).</p>
+        <div class="field"><label>Valor del inmueble <output id="oPrice"></output></label><input type="range" id="rPrice" min="150000" max="2000000" step="10000" value="480000"></div>
+        <div class="field"><label>Cuota inicial <output id="oDown"></output></label><input type="range" id="rDown" min="10" max="50" step="1" value="20"></div>
+        <div class="field"><label>Plazo <output id="oYears"></output></label><input type="range" id="rYears" min="5" max="25" step="1" value="20"></div>
+        <div class="field"><label>Tasa anual (TEA) <output id="oRate"></output></label><input type="range" id="rRate" min="6" max="14" step="0.1" value="9.5"></div>
+        <div class="calc-out">
+          <div><span>Cuota mensual</span><b id="cMonthly">—</b></div>
+          <div><span>Monto a financiar</span><b id="cLoan">—</b></div>
+          <div class="small"><span>Cuota inicial</span><b id="cDown">—</b></div>
+          <div class="small"><span>Total de intereses</span><b id="cInt">—</b></div>
+        </div>
+        <p class="disclaimer">Cálculo referencial en soles. No incluye seguros, ITF, comisiones ni gastos notariales. La tasa final la define cada entidad financiera.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section id="equipo" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Equipo profesional</span>
+        <h2>Colegiados y habilitados.</h2>
+      </div>
+      <p class="lead">Cada documento técnico o legal sale firmado por un profesional habilitado en su colegio. Nombres y registros de ejemplo para este prototipo.</p>
+    </div>
+    <div class="team">
+      <div class="member reveal"><div class="avatar">IC</div><div class="member-body"><h4>Ing. [Nombre Apellido]</h4><div class="role">Director de Ingeniería</div><p>Especialista en diseño sismorresistente y supervisión de edificaciones multifamiliares.</p><span class="reg">CIP N.° 000000</span></div></div>
+      <div class="member reveal"><div class="avatar">AR</div><div class="member-body"><h4>Arq. [Nombre Apellido]</h4><div class="role">Directora de Arquitectura</div><p>Proyectos residenciales y comerciales, metodología BIM y gestión de licencias.</p><span class="reg">CAP N.° 0000</span></div></div>
+      <div class="member reveal"><div class="avatar">AB</div><div class="member-body"><h4>Abg. [Nombre Apellido]</h4><div class="role">Director Legal</div><p>Derecho registral y municipal, saneamiento de inmuebles y contratos complejos.</p><span class="reg">CAL N.° 00000</span></div></div>
+      <div class="member reveal"><div class="avatar">AI</div><div class="member-body"><h4>[Nombre Apellido]</h4><div class="role">Gerente Comercial</div><p>Corretaje residencial y de terrenos para desarrollo inmobiliario.</p><span class="reg">Agente registrado</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASES ============ -->
+<section class="cases">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Casos tipo</span>
+        <h2>Así se resuelve un caso real.</h2>
+      </div>
+      <p class="lead">Escenarios representativos del tipo de encargo que atendemos y cómo se combinan las disciplinas.</p>
+    </div>
+    <div class="case-grid">
+      <article class="case reveal">
+        <span class="eyebrow">Regularización · Vivienda</span>
+        <h3>Casa de 3 pisos con solo el 1.° piso inscrito</h3>
+        <dl>
+          <div><dt>Situación</dt><dd>Ampliaciones sin licencia; el banco rechazaba el crédito del comprador.</dd></div>
+          <div><dt>Intervención</dt><dd>Levantamiento, verificación estructural, licencia de regularización y declaratoria de fábrica.</dd></div>
+        </dl>
+        <p class="result">Fábrica completa inscrita y venta cerrada.</p>
+      </article>
+      <article class="case reveal">
+        <span class="eyebrow">Desarrollo · Terreno</span>
+        <h3>Terreno heredado para proyecto multifamiliar</h3>
+        <dl>
+          <div><dt>Situación</dt><dd>Cinco herederos, sucesión no inscrita y sin estudio de cabida.</dd></div>
+          <div><dt>Intervención</dt><dd>Sucesión intestada, análisis de parámetros, anteproyecto y contrato con inversionista.</dd></div>
+        </dl>
+        <p class="result">Terreno saneado y proyecto con licencia.</p>
+      </article>
+      <article class="case reveal">
+        <span class="eyebrow">Compra · Departamento</span>
+        <h3>Compra segura de un departamento usado</h3>
+        <dl>
+          <div><dt>Situación</dt><dd>El comprador iba a pagar arras sin revisar la partida.</dd></div>
+          <div><dt>Intervención</dt><dd>Due diligence, inspección técnica y tasación; se detectó una hipoteca vigente.</dd></div>
+        </dl>
+        <p class="result">Hipoteca levantada antes de la firma.</p>
+      </article>
+    </div>
+    <p class="sample-note">Casos ilustrativos para el prototipo. Reemplazar por casos reales con autorización del cliente.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 style="margin:12px 0 20px">Lo que más nos preguntan.</h2>
+      <p class="lead">¿No encuentras tu caso? Escríbenos y un abogado o ingeniero te responde en menos de 24 horas hábiles.</p>
+      <a href="#contacto" class="btn btn-dark" style="margin-top:28px">Hacer una consulta →</a>
+    </div>
+    <div id="faqList">
+      <div class="faq-item"><button class="faq-q">¿Qué es el saneamiento físico-legal?<span class="plus"></span></button><div class="faq-a"><p>Es el conjunto de trámites técnicos y legales para que la realidad física del inmueble (área, linderos, construcción) coincida con lo inscrito en registros públicos, y para que la titularidad esté a nombre del propietario actual. Un inmueble saneado se puede vender, hipotecar o heredar sin trabas.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Construí sin licencia, ¿puedo regularizar?<span class="plus"></span></button><div class="faq-a"><p>En muchos casos sí, mediante licencia de regularización de edificaciones, siempre que la obra cumpla los parámetros urbanísticos y las normas técnicas. Primero hacemos un diagnóstico para verificar la viabilidad y, si hace falta, proponemos adecuaciones.</p></div></div>
+      <div class="faq-item"><button class="faq-q">¿Cuánto demora una independización?<span class="plus"></span></button><div class="faq-a"><p>Referencialmente entre 30 y 60 días desde que el expediente está completo, aunque depende de la carga de la oficina registral y de si hay observaciones. Te informamos el estado del título en cada etapa.</p></div></div>
+      <div class="faq-item"><button class="faq-q">¿Por qué hacer un due diligence antes de comprar?<span class="plus"></span></button><div class="faq-a"><p>Porque permite detectar hipotecas, embargos, litigios, deudas municipales o construcciones no inscritas antes de entregar dinero. Es mucho más barato prevenir que resolver un problema después de la firma.</p></div></div>
+      <div class="faq-item"><button class="faq-q">¿Trabajan fuera de Lima?<span class="plus"></span></button><div class="faq-a"><p>Sí. Tenemos atención presencial en Lima, Arequipa y Tacna, y gestionamos trámites registrales en otras zonas registrales con apoyo de profesionales aliados.</p></div></div>
+      <div class="faq-item"><button class="faq-q">¿Cómo se cobran los servicios?<span class="plus"></span></button><div class="faq-a"><p>Tras el diagnóstico entregamos un presupuesto cerrado por etapas. Los derechos registrales, municipales y notariales se detallan por separado y se pagan directamente a cada entidad.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contacto">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow">Contacto</span>
+      <h2 style="margin:12px 0 20px">Agenda tu diagnóstico técnico-legal.</h2>
+      <p class="lead">Cuéntanos qué necesitas. Te contactaremos para coordinar la revisión de documentos y, si corresponde, una visita al inmueble.</p>
+      <div class="info-list">
+        <div><span class="ic">⌂</span><p><small>Oficina principal</small>Av. [Dirección de ejemplo] 000, Of. 000 — Lima</p></div>
+        <div><span class="ic">☏</span><p><small>Teléfono</small>(01) 000 0000 · +51 900 000 000</p></div>
+        <div><span class="ic">✉</span><p><small>Correo</small>contacto@vertice-ejemplo.pe</p></div>
+        <div><span class="ic">◷</span><p><small>Horario</small>Lun – Vie 9:00 – 18:30 · Sáb 9:00 – 13:00</p></div>
+      </div>
+    </div>
+
+    <form class="card" id="contactForm" novalidate>
+      <div class="row">
+        <div class="fld"><label for="fName">Nombre completo *</label><input id="fName" required placeholder="Tu nombre"></div>
+        <div class="fld"><label for="fPhone">Teléfono *</label><input id="fPhone" required placeholder="+51 ..."></div>
+      </div>
+      <div class="row">
+        <div class="fld"><label for="fMail">Correo electrónico *</label><input id="fMail" type="email" required placeholder="nombre@correo.com"></div>
+        <div class="fld"><label for="fCity">Ciudad</label><select id="fCity"><option>Lima</option><option>Arequipa</option><option>Tacna</option><option>Otra</option></select></div>
+      </div>
+      <div class="fld">
+        <label>¿Qué servicio necesitas?</label>
+        <div class="chips">
+          <label><input type="checkbox" name="svc" value="Ingeniería"><span>Ingeniería</span></label>
+          <label><input type="checkbox" name="svc" value="Arquitectura"><span>Arquitectura</span></label>
+          <label><input type="checkbox" name="svc" value="Saneamiento legal"><span>Saneamiento legal</span></label>
+          <label><input type="checkbox" name="svc" value="Comprar"><span>Comprar</span></label>
+          <label><input type="checkbox" name="svc" value="Vender / Alquilar"><span>Vender / Alquilar</span></label>
+          <label><input type="checkbox" name="svc" value="No estoy seguro"><span>No estoy seguro</span></label>
+        </div>
+      </div>
+      <div class="fld"><label for="fMsg">Describe tu caso</label><textarea id="fMsg" placeholder="Ej.: tengo una casa de 2 pisos, solo el primero está inscrito y quiero venderla..."></textarea></div>
+      <label class="consent"><input type="checkbox" id="fConsent"> Acepto el tratamiento de mis datos personales conforme a la Ley N.° 29733 y la <a href="privacidad.html" style="text-decoration:underline">política de privacidad</a>.</label>
+      <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Enviar solicitud por WhatsApp →</button>
+      <p class="wa-note">Al enviar se abrirá WhatsApp con tu mensaje listo. Solo tienes que tocar enviar.</p>
+      <div class="form-ok" id="formOk">✓ Abrimos WhatsApp con tu solicitud. Si no se abrió, escríbenos al número de contacto. Un coordinador te responderá en menos de 24 horas hábiles.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:18px">
+          <svg class="logo-mark" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" stroke="#fff" stroke-width="1.5"/><path d="M8 30 L20 9 L32 30" stroke="#b5854b" stroke-width="2"/><path d="M14 30 L20 19 L26 30" stroke="#fff" stroke-width="1.5"/><line x1="6" y1="30" x2="34" y2="30" stroke="#fff" stroke-width="1.5"/></svg>
+          <span class="logo-text">VÉRTICE</span>
+        </div>
+        <p>Agencia inmobiliaria con servicios profesionales de ingeniería, arquitectura y derecho inmobiliario.</p>
+        <a href="#contacto" class="book">📖 Libro de Reclamaciones</a>
+      </div>
+      <div><h5>Servicios</h5><ul><li><a href="#servicios">Ingeniería civil</a></li><li><a href="#servicios">Arquitectura</a></li><li><a href="#servicios">Derecho inmobiliario</a></li><li><a href="#servicios">Corretaje</a></li></ul></div>
+      <div><h5>Empresa</h5><ul><li><a href="#equipo">Equipo</a></li><li><a href="#proceso">Proceso</a></li><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#contacto">Trabaja con nosotros</a></li></ul></div>
+      <div><h5>Legal</h5><ul><li><a href="privacidad.html">Política de privacidad</a></li><li><a href="privacidad.html#terminos">Términos y condiciones</a></li><li><a href="privacidad.html#cookies">Política de cookies</a></li><li>RUC 20000000000</li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 VÉRTICE Inmobiliaria S.A.C. (nombre de ejemplo). Todos los derechos reservados.</span>
+      <span>Prototipo de diseño — contenido referencial</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#contacto" class="wa" id="waFloat" aria-label="Escríbenos por WhatsApp" target="_blank" rel="noopener">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
+<script>
+/* ---------- CONFIGURACIÓN: cambia aquí el número de WhatsApp (código de país + número, sin + ni espacios) ---------- */
+const WHATSAPP='51900000000';
+const waLink=msg=>'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg);
+document.getElementById('waFloat').href=waLink('Hola, vengo de la página web de VÉRTICE y quiero hacer una consulta.');
+
+/* ---------- Mobile nav ---------- */
+const burger=document.getElementById('burger'), nav=document.getElementById('nav');
+burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+/* ---------- Service tabs ---------- */
+document.querySelectorAll('[data-tab]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-tab]').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.service-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---------- Properties ---------- */
+const properties=[
+  {type:'depa',op:'Venta',city:'Lima',dist:'Miraflores',title:'Departamento con vista al parque',area:118,beds:3,baths:2,price:'US$ 285,000',sub:'≈ S/ 1,068,000',legal:true,palette:['#2a3f52','#4d6578']},
+  {type:'casa',op:'Venta',city:'Arequipa',dist:'Cayma',title:'Casa de dos pisos con jardín',area:240,beds:4,baths:3,price:'US$ 210,000',sub:'≈ S/ 787,000',legal:true,palette:['#5b4a3a','#8a6f52']},
+  {type:'terreno',op:'Venta',city:'Tacna',dist:'Gregorio Albarracín',title:'Terreno urbano zonificación RDM',area:300,beds:null,baths:null,price:'US$ 95,000',sub:'Apto multifamiliar',legal:true,palette:['#6b6248','#9b8f6a']},
+  {type:'local',op:'Alquiler',city:'Lima',dist:'San Isidro',title:'Local comercial en avenida principal',area:85,beds:null,baths:1,price:'S/ 7,800',sub:'mensual',legal:true,palette:['#1d2d3b','#3b5468']},
+  {type:'depa',op:'Alquiler',city:'Tacna',dist:'Cercado',title:'Departamento amoblado céntrico',area:72,beds:2,baths:1,price:'S/ 1,900',sub:'mensual',legal:false,palette:['#3a4a56','#62788a']},
+  {type:'casa',op:'Venta',city:'Lima',dist:'La Molina',title:'Casa familiar en condominio',area:320,beds:5,baths:4,price:'US$ 460,000',sub:'≈ S/ 1,724,000',legal:true,palette:['#4a3c33','#7a6253']}
+];
+
+function illus(p){
+  const [a,b]=p.palette;
+  let shape='';
+  if(p.type==='depa') shape=`<rect x="120" y="60" width="160" height="200" fill="${b}"/><g fill="#f6f3ee" opacity=".55">${Array.from({length:6},(_,r)=>Array.from({length:4},(_,c)=>`<rect x="${136+c*36}" y="${76+r*30}" width="22" height="16"/>`).join('')).join('')}</g><rect x="60" y="130" width="70" height="130" fill="${a}" stroke="${b}"/>`;
+  if(p.type==='casa') shape=`<polygon points="100,150 200,90 300,150" fill="${b}"/><rect x="115" y="150" width="170" height="110" fill="${b}" opacity=".85"/><rect x="185" y="200" width="30" height="60" fill="${a}"/><rect x="135" y="175" width="34" height="28" fill="#f6f3ee" opacity=".6"/><rect x="231" y="175" width="34" height="28" fill="#f6f3ee" opacity=".6"/><circle cx="330" cy="225" r="28" fill="#5a6b4a"/>`;
+  if(p.type==='terreno') shape=`<polygon points="60,250 140,170 340,170 360,250" fill="${b}"/><g stroke="#f6f3ee" stroke-dasharray="6 5" stroke-width="1.5" fill="none" opacity=".75"><polygon points="90,240 150,180 320,180 335,240"/></g><g fill="#f6f3ee" opacity=".8" font-family="Manrope" font-size="12"><text x="185" y="216">300.00 m²</text></g>`;
+  if(p.type==='local') shape=`<rect x="80" y="100" width="240" height="160" fill="${b}"/><rect x="80" y="100" width="240" height="26" fill="#b5854b"/><rect x="100" y="146" width="200" height="114" fill="#f6f3ee" opacity=".35"/><line x1="200" y1="146" x2="200" y2="260" stroke="${a}" stroke-width="3"/>`;
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${p.title.length}${p.area}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="#14202b"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${p.title.length}${p.area})"/>${shape}<rect y="258" width="400" height="42" fill="#14202b" opacity=".6"/></svg>`;
+}
+
+function render(list){
+  const box=document.getElementById('props');
+  if(!list.length){box.innerHTML='<div class="empty">No hay inmuebles con esos filtros. Prueba con otra combinación o escríbenos para una búsqueda personalizada.</div>';return;}
+  box.innerHTML=list.map(p=>`
+    <article class="prop reveal in">
+      <div class="prop-img">${illus(p)}<span class="badge">${p.op}</span>${p.legal?'<span class="badge legal">✓ Saneado</span>':''}</div>
+      <div class="prop-body">
+        <div class="prop-loc">◉ ${p.dist}, ${p.city}</div>
+        <h3>${p.title}</h3>
+        <div class="prop-feats">
+          <span>${p.area} m²</span>
+          ${p.beds?`<span>${p.beds} dorm.</span>`:''}
+          ${p.baths?`<span>${p.baths} baños</span>`:''}
+          <span>${p.legal?'Informe legal ✓':'En revisión'}</span>
+        </div>
+        <div class="prop-foot">
+          <div class="price">${p.price}<small>${p.sub}</small></div>
+          <a href="${waLink('Hola, me interesa: '+p.title+' ('+p.dist+', '+p.city+'). ¿Me envían la ficha?')}" target="_blank" rel="noopener" class="link">Pedir ficha →</a>
+        </div>
+      </div>
+    </article>`).join('');
+}
+render(properties);
+
+document.querySelectorAll('#filters .tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#filters .tab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.f;
+    render(f==='all'?properties:properties.filter(p=>p.type===f));
+  });
+});
+
+document.getElementById('searchForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const op=sOp.value, t=sType.value, c=sCity.value, l=sLegal.value;
+  const res=properties.filter(p=>(!op||p.op===op)&&(!t||p.type===t)&&(!c||p.city===c)&&(!l||p.legal));
+  document.querySelectorAll('#filters .tab').forEach(b=>b.classList.toggle('active',b.dataset.f===(t||'all')));
+  render(res);
+  document.getElementById('propiedades').scrollIntoView({behavior:'smooth'});
+});
+
+/* ---------- Legal checklist ---------- */
+const checks=document.querySelectorAll('#checks input');
+checks.forEach(c=>c.addEventListener('change',()=>{
+  const n=[...checks].filter(x=>x.checked).length, pct=Math.round(n/checks.length*100);
+  document.getElementById('meterBar').style.width=pct+'%';
+  const t=document.getElementById('meterText');
+  if(n===0) t.textContent='Marca las casillas para ver tu resultado.';
+  else if(pct<50) t.innerHTML=`<span style="color:#b54848">${pct}% — Tu inmueble necesita saneamiento antes de venderse.</span> Te recomendamos un diagnóstico completo.`;
+  else if(pct<100) t.innerHTML=`<span style="color:#8f6533">${pct}% — Vas bien, pero hay pendientes que pueden frenar la venta</span> o el crédito del comprador.`;
+  else t.innerHTML=`<span style="color:#2f7d5b">100% — Tu inmueble parece listo para la venta.</span> Podemos tasarlo y publicarlo.`;
+}));
+
+/* ---------- Mortgage calculator ---------- */
+const fmt=n=>'S/ '+Math.round(n).toLocaleString('es-PE');
+function calc(){
+  const price=+rPrice.value, down=+rDown.value, years=+rYears.value, tea=+rRate.value/100;
+  oPrice.textContent=fmt(price); oDown.textContent=down+'%'; oYears.textContent=years+' años'; oRate.textContent=(+rRate.value).toFixed(1)+'%';
+  const loan=price*(1-down/100), i=Math.pow(1+tea,1/12)-1, n=years*12;
+  const q=loan*i/(1-Math.pow(1+i,-n));
+  cMonthly.textContent=fmt(q); cLoan.textContent=fmt(loan); cDown.textContent=fmt(price*down/100); cInt.textContent=fmt(q*n-loan);
+}
+['rPrice','rDown','rYears','rRate'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+calc();
+
+/* ---------- FAQ ---------- */
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement, a=item.querySelector('.faq-a'), open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight=null});
+    if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}
+  });
+});
+
+/* ---------- Contact form ---------- */
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  let ok=true;
+  ['fName','fPhone','fMail'].forEach(id=>{
+    const el=document.getElementById(id);
+    const bad=!el.value.trim()||(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(el.value));
+    el.classList.toggle('error',bad); if(bad) ok=false;
+  });
+  const cons=document.getElementById('fConsent');
+  cons.parentElement.style.color=cons.checked?'':'#b54848'; if(!cons.checked) ok=false;
+  if(ok){
+    const svcs=[...document.querySelectorAll('input[name=svc]:checked')].map(x=>x.value).join(', ')||'No indicado';
+    const msg='Hola VÉRTICE, quiero agendar un diagnóstico.\n\n'+
+      'Nombre: '+fName.value.trim()+'\nTeléfono: '+fPhone.value.trim()+'\nCorreo: '+fMail.value.trim()+
+      '\nCiudad: '+fCity.value+'\nServicio: '+svcs+'\n\nMi caso: '+(fMsg.value.trim()||'—');
+    window.open(waLink(msg),'_blank','noopener');
+    document.getElementById('formOk').style.display='block';e.target.reset();
+  }
+});
+
+/* ---------- Counters & reveal ---------- */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(!en.isIntersecting) return;
+    en.target.classList.add('in');
+    const b=en.target.querySelector('[data-count]');
+    if(b&&!b.dataset.done){
+      b.dataset.done=1; const end=+b.dataset.count, sup=b.querySelector('sup').outerHTML; let cur=0;
+      const step=()=>{cur+=Math.ceil(end/40); if(cur>=end) cur=end; b.innerHTML=cur+sup; if(cur<end) requestAnimationFrame(step)};
+      step();
+    }
+    io.unobserve(en.target);
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),1200);
+</script>
+</body>
+</html>
